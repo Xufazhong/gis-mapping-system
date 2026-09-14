@@ -1,0 +1,21 @@
+# --- 核心算法：只依赖这四个，纯算法模块（lrs/catenary/clearance/raster/fire）可单独运行 ---
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+
+# --- 机器学习 ---
+scikit-learn>=1.4
+lightgbm>=4.1            # 缺失时 fire/train.py 自动回退到 sklearn 的 HistGradientBoosting
+
+# --- 数据入库与服务（不跑数据库/API 可以不装） ---
+psycopg2-binary>=2.9
+fastapi>=0.110
+uvicorn[standard]>=0.27
+requests>=2.31
+
+# --- 真实 GeoTIFF 读写（只跑合成数据可以不装；Windows 建议用 conda 装 rasterio） ---
+rasterio>=1.3
+
+# --- 开发 ---
+pytest>=8.0

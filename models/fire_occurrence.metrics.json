@@ -1,0 +1,21 @@
+{
+  "random_kfold": {
+    "auc": 0.9828,
+    "pr_auc": 0.9684,
+    "n": 12427,
+    "pos_rate": 0.2509
+  },
+  "spatial_blockcv": {
+    "auc": 0.9066,
+    "pr_auc": 0.8053,
+    "n": 12427,
+    "pos_rate": 0.2509
+  },
+  "temporal_holdout": {
+    "auc": 0.929,
+    "pr_auc": 0.7261,
+    "n": 1625,
+    "pos_rate": 0.0683,
+    "test_year": 2024
+  }
+}

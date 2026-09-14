@@ -1,0 +1,24 @@
+# 一条命令起一个同时带 PostGIS 与 TimescaleDB 的库：
+#   docker compose up -d && python scripts/init_db.py
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16          # 该镜像已内置 PostGIS 3，无需再装
+    container_name: corridor-db
+    environment:
+      POSTGRES_USER: ${PGUSER:-corridor}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-corridor}
+      POSTGRES_DB: ${PGDATABASE:-corridor}
+      TZ: Asia/Shanghai
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      - pgdata:/home/postgres/pgdata/data
+      - ./sql:/sql:ro                            # 建表脚本挂进去，方便 psql -f /sql/xx.sql
+    shm_size: 512mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-corridor} -d ${PGDATABASE:-corridor}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata:
